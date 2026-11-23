@@ -1,0 +1,399 @@
+/* ============================================================
+   TẾT NGUYÊN ĐÁN 2027 — ĐINH MÙI (NĂM DÊ) 🐐🧧
+   Override theme — include via <link> in each HTML file.
+   Remove the <link> + revert HTML text to rollback.
+   ============================================================ */
+/* === 0. Seasonal Visibility Toggle === */
+.seasonal-tet,
+.tet-banner {
+    display: block !important;
+}
+
+.seasonal-noel,
+.noel-banner,
+.snow-container,
+.noel-float {
+    display: none !important;
+}
+
+/* === 1. Color Palette Override === */
+:root {
+    --tet-red:        #DC2626;
+    --tet-red-dark:   #991B1B;
+    --tet-red-light:  #FEF2F2;
+    --tet-gold:       #D97706;
+    --tet-gold-light: #FFFBEB;
+    --tet-pink:       #F472B6;
+    --tet-green:      #15803D;
+    --tet-cream:      #FFFDF7;
+
+    /* Map into existing system variables */
+    --primary:        #DC2626;
+    --primary-dark:   #991B1B;
+    --primary-light:  #FEF2F2;
+    --primary-glow:   rgba(220, 38, 38, 0.15);
+    --accent-green:   #DC2626;
+    --accent-green-hover: #991B1B;
+    --bg-page:        #FFFDF7;
+    --border:         #FECACA;
+    --border-highlight: #FCA5A5;
+}
+
+/* === 2. Top Bar — Red-Gold gradient strip === */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg,
+        #DC2626 0%,
+        #D97706 25%,
+        #DC2626 50%,
+        #D97706 75%,
+        #DC2626 100%
+    );
+    z-index: 9999;
+    pointer-events: none;
+}
+
+
+/* === 3. Tết Banner === */
+.tet-banner {
+    background: linear-gradient(135deg, #DC2626 0%, #991B1B 60%, #7F1D1D 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 28px 20px 24px;
+    border-radius: 20px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px -5px rgba(220, 38, 38, 0.3);
+}
+
+.tet-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 15% 30%, rgba(255,255,255,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 85% 70%, rgba(217,119,6,0.15) 0%, transparent 40%),
+        radial-gradient(circle at 50% 10%, rgba(255,255,255,0.05) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.tet-banner-icon {
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.tet-banner h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    color: #ffffff;
+    border: none;
+    padding: 0;
+    justify-content: center;
+    display: flex;
+    gap: 8px;
+}
+
+.tet-banner p {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.tet-wishes {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.tet-wish-tag {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(4px);
+    padding: 4px 14px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #FEF08A;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* === 4. Brand Badge Override === */
+.brand-badge {
+    background: #FEF2F2 !important;
+    color: #991B1B !important;
+}
+
+/* === 5. h1 gradient text === */
+h1 span {
+    background: linear-gradient(135deg, #DC2626 0%, #D97706 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+/* === 6. App Cards === */
+.app-card {
+    border-color: #FECACA !important;
+}
+
+.app-card:hover {
+    border-color: #FCA5A5 !important;
+    box-shadow: 0 20px 30px -10px rgba(220, 38, 38, 0.1) !important;
+}
+
+.tag {
+    background: #FFFBEB !important;
+    color: #92400E !important;
+}
+
+/* === 7. Buttons — Red theme === */
+.btn-playstore {
+    background-color: #DC2626 !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25) !important;
+}
+
+.btn-playstore:hover {
+    background-color: #991B1B !important;
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35) !important;
+}
+
+.btn-download {
+    background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%) !important;
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35) !important;
+}
+
+.btn-download:hover {
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.45) !important;
+}
+
+/* === 8. Privacy pages — Hero gradient bar & Card styling === */
+.app-hero {
+    position: relative !important;
+    overflow: hidden !important;
+    border-color: #FECACA !important;
+}
+
+.app-hero::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 5px !important;
+    background: linear-gradient(90deg, #DC2626 0%, #D97706 50%, #DC2626 100%) !important;
+}
+
+.content-card,
+.toc-card {
+    border-color: #FECACA !important;
+}
+
+.back-nav a {
+    border-color: #FECACA !important;
+}
+
+.lang-switch {
+    background: #FEE2E2 !important;
+}
+
+/* === 9. Highlight boxes — Gold theme === */
+.highlight-box {
+    background: #FFFBEB !important;
+    border-left-color: #D97706 !important;
+    color: #92400E !important;
+}
+
+/* === 10. Section boxes === */
+.section-box:hover {
+    border-color: #FECACA !important;
+}
+
+/* === 11. Badges — Tết colors === */
+.badge-secure {
+    background: #FEF2F2 !important;
+    color: #991B1B !important;
+}
+
+.badge-cloud {
+    background: #FFFBEB !important;
+    color: #92400E !important;
+}
+
+/* === 12. Hero title app-name === */
+.hero-title .app-name {
+    color: #DC2626 !important;
+}
+
+/* === 13. App icon shadow — red glow === */
+.app-icon {
+    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.15) !important;
+}
+
+/* === 14. TOC links === */
+.toc-link:hover {
+    color: #991B1B !important;
+    background: #FEF2F2 !important;
+}
+
+/* === 15. Search input focus === */
+.search-input:focus {
+    border-color: #DC2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15) !important;
+}
+
+/* === 16. Back nav hover === */
+.back-nav a:hover {
+    color: #DC2626 !important;
+    border-color: #DC2626 !important;
+    background: #FEF2F2 !important;
+}
+
+/* === 17. Lang button active === */
+.lang-btn.active {
+    color: #991B1B !important;
+}
+
+/* === 18. Contact box — warm Tết gradient === */
+.contact-box {
+    background: linear-gradient(135deg, #FEF2F2 0%, #FFFBEB 100%) !important;
+    border-color: #FECACA !important;
+}
+
+.contact-item {
+    border-color: rgba(220, 38, 38, 0.15) !important;
+}
+
+.contact-item a {
+    color: #991B1B !important;
+}
+
+/* === 19. Alert box === */
+.alert-box {
+    border-left-color: #D97706 !important;
+    background: #FFFBEB !important;
+    color: #92400E !important;
+}
+
+/* === 20. Footer === */
+footer a {
+    color: #DC2626 !important;
+}
+
+/* === 21. Falling Hoa Mai Petals (CSS-only, desktop) === */
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+    .hoa-mai-container {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9998;
+        overflow: hidden;
+    }
+
+    .petal {
+        position: absolute;
+        top: -40px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50% 0 50% 50%;
+        opacity: 0;
+        animation: petal-fall linear infinite;
+    }
+
+    .petal--gold {
+        background: radial-gradient(circle at 30% 30%, #FCD34D, #D97706);
+    }
+
+    .petal--pink {
+        background: radial-gradient(circle at 30% 30%, #FBCFE8, #F472B6);
+    }
+
+    .petal:nth-child(1) { left:  5%; animation-duration: 14s; animation-delay: 0s;    width: 10px; height: 10px; }
+    .petal:nth-child(2) { left: 18%; animation-duration: 11s; animation-delay: 2s;    width: 14px; height: 14px; }
+    .petal:nth-child(3) { left: 35%; animation-duration: 16s; animation-delay: 4s;    width: 8px;  height: 8px;  }
+    .petal:nth-child(4) { left: 55%; animation-duration: 13s; animation-delay: 1s;    width: 12px; height: 12px; }
+    .petal:nth-child(5) { left: 72%; animation-duration: 15s; animation-delay: 3s;    width: 10px; height: 10px; }
+    .petal:nth-child(6) { left: 88%; animation-duration: 12s; animation-delay: 5s;    width: 11px; height: 11px; }
+    .petal:nth-child(7) { left: 42%; animation-duration: 17s; animation-delay: 7s;    width: 9px;  height: 9px;  }
+    .petal:nth-child(8) { left: 65%; animation-duration: 14s; animation-delay: 6s;    width: 13px; height: 13px; }
+
+    @keyframes petal-fall {
+        0%   { transform: translateY(0)    rotate(0deg)   translateX(0);     opacity: 0; }
+        10%  { opacity: 0.35; }
+        50%  { transform: translateY(50vh)  rotate(180deg) translateX(30px);  opacity: 0.25; }
+        90%  { opacity: 0.15; }
+        100% { transform: translateY(105vh) rotate(360deg) translateX(-20px); opacity: 0; }
+    }
+}
+
+/* Hide petals on mobile and when reduced motion is preferred */
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+    .hoa-mai-container {
+        display: none !important;
+    }
+}
+
+/* === 22. Lì xì floating (desktop only) === */
+@media (min-width: 769px) {
+    .lixi-float {
+        display: block !important;
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        font-size: 2.5rem;
+        z-index: 9997;
+        filter: drop-shadow(0 4px 8px rgba(220, 38, 38, 0.3));
+        transition: transform 0.2s ease;
+        cursor: default;
+        pointer-events: none;
+        user-select: none;
+        line-height: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .lixi-float {
+        display: none !important;
+    }
+}
+
+/* === 23. Notice badge — in-development cards === */
+.notice-badge {
+    background: #FFFBEB !important;
+    color: #92400E !important;
+    border-color: #FDE68A !important;
+}
+
+/* === 24. Table header — Tết warm === */
+th {
+    background: #FEF2F2 !important;
+}
+
+/* === 25. h2 section border — warm === */
+h2 {
+    border-bottom-color: #FECACA !important;
+}
+
+/* === 26. Permission tags === */
+.perm-optional {
+    background: #FEF2F2 !important;
+    color: #991B1B !important;
+}
+
+/* === 27. Code and responsive text wrapping === */
+code {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}

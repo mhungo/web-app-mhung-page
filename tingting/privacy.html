@@ -634,10 +634,53 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        .seasonal-decor,
+        .snow-container,
+        .hoa-mai-container,
+        .noel-float,
+        .lixi-float {
+            display: none;
+        }
+
+        code {
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
     </style>
+    <script src="../seasonal-theme.js"></script>
 </head>
 
 <body>
+    <!-- Seasonal: Noel 2026 -->
+    <div class="seasonal-decor seasonal-noel" aria-hidden="true">
+        <div class="snow-container" aria-hidden="true">
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+            <div class="snowflake">❄</div>
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+            <div class="snowflake">❄</div>
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+        </div>
+        <div class="noel-float" title="Giáng Sinh An Lành & Năm Mới 2027!" aria-hidden="true">🎁</div>
+    </div>
+
+    <!-- Seasonal: Tết 2027 -->
+    <div class="seasonal-decor seasonal-tet" aria-hidden="true">
+        <div class="hoa-mai-container" aria-hidden="true">
+            <div class="petal petal--gold"></div>
+            <div class="petal petal--pink"></div>
+            <div class="petal petal--gold"></div>
+            <div class="petal petal--pink"></div>
+            <div class="petal petal--gold"></div>
+            <div class="petal petal--pink"></div>
+            <div class="petal petal--gold"></div>
+            <div class="petal petal--pink"></div>
+        </div>
+        <div class="lixi-float" title="Chúc Mừng Năm Mới Đinh Mùi 2027!" aria-hidden="true">🧧</div>
+    </div>
     <div class="container">
         <!-- Top Navigation Bar -->
         <div class="top-bar">

@@ -263,11 +263,80 @@
         footer a:hover {
             text-decoration: underline;
         }
+
+        .seasonal-decor,
+        .seasonal-banner,
+        .snow-container,
+        .hoa-mai-container,
+        .noel-float,
+        .lixi-float {
+            display: none;
+        }
+
+        code {
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
     </style>
+    <script src="./seasonal-theme.js"></script>
 </head>
 
 <body>
+    <!-- Seasonal: Noel 2026 -->
+    <div class="seasonal-decor seasonal-noel" aria-hidden="true">
+        <div class="snow-container" aria-hidden="true">
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+            <div class="snowflake">❄</div>
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+            <div class="snowflake">❄</div>
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+        </div>
+        <div class="noel-float" title="Giáng Sinh An Lành & Năm Mới 2027!" aria-hidden="true">🎁</div>
+    </div>
+
+    <!-- Seasonal: Tết 2027 -->
+    <div class="seasonal-decor seasonal-tet" aria-hidden="true">
+        <div class="hoa-mai-container" aria-hidden="true">
+            <div class="petal petal--gold"></div>
+            <div class="petal petal--pink"></div>
+            <div class="petal petal--gold"></div>
+            <div class="petal petal--pink"></div>
+            <div class="petal petal--gold"></div>
+            <div class="petal petal--pink"></div>
+            <div class="petal petal--gold"></div>
+            <div class="petal petal--pink"></div>
+        </div>
+        <div class="lixi-float" title="Chúc Mừng Năm Mới Đinh Mùi 2027!" aria-hidden="true">🧧</div>
+    </div>
+
     <div class="container">
+        <!-- Seasonal Banner: Noel -->
+        <div class="seasonal-banner noel-banner">
+            <span class="noel-banner-icon">🎄</span>
+            <h2>🎄 Giáng Sinh An Lành & Năm Mới 2027 🎅</h2>
+            <p>MERRY CHRISTMAS & HAPPY NEW YEAR</p>
+            <div class="noel-wishes">
+                <span class="noel-wish-tag">❄️ Bình An & May Mắn</span>
+                <span class="noel-wish-tag">🎁 Ấm Áp & Yêu Thương</span>
+                <span class="noel-wish-tag">⭐ Hạnh Phúc Sum Vầy</span>
+            </div>
+        </div>
+
+        <!-- Seasonal Banner: Tết -->
+        <div class="seasonal-banner tet-banner">
+            <span class="tet-banner-icon">🐐</span>
+            <h2>🧧 Chúc Mừng Năm Mới 2027 🧧</h2>
+            <p>XUÂN ĐINH MÙI — VẠN SỰ NHƯ Ý</p>
+            <div class="tet-wishes">
+                <span class="tet-wish-tag">✨ An Khang Thịnh Vượng</span>
+                <span class="tet-wish-tag">💰 Tấn Tài Tấn Lộc</span>
+                <span class="tet-wish-tag">🌸 Vạn Sự Cát Tường</span>
+            </div>
+        </div>
+
         <header>
             <div class="brand-badge">Developer Portfolio</div>
             <h1>MHung <span>Applications</span></h1>

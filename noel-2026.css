@@ -1,0 +1,390 @@
+/* ============================================================
+   NOEL 2026 — GIÁNG SINH AN LÀNH & CHÚC MỪNG NĂM MỚI 🎄🎅🎁
+   Dynamic Seasonal Theme: 01/12/2026 - 25/12/2026 (GMT+7)
+   ============================================================ */
+
+/* === 1. Seasonal Visibility Toggle === */
+.seasonal-noel,
+.noel-banner {
+    display: block !important;
+}
+
+.seasonal-tet,
+.tet-banner,
+.hoa-mai-container,
+.lixi-float {
+    display: none !important;
+}
+
+/* === 2. Color Palette Override === */
+:root {
+    --noel-red:           #DC2626;
+    --noel-red-dark:      #991B1B;
+    --noel-red-light:     #FEF2F2;
+    --noel-green:         #15803D;
+    --noel-green-dark:    #166534;
+    --noel-green-light:   #F0FDF4;
+    --noel-gold:          #EAB308;
+    --noel-gold-light:    #FEFCE8;
+    --noel-border:        #BBF7D0;
+
+    /* Map into existing system variables */
+    --primary:            #DC2626;
+    --primary-dark:       #991B1B;
+    --primary-light:      #FEF2F2;
+    --primary-glow:       rgba(220, 38, 38, 0.15);
+    --accent-green:       #15803D;
+    --accent-green-hover: #166534;
+    --bg-page:            #F8FAFC;
+    --border:             #BBF7D0;
+    --border-highlight:   #86EFAC;
+}
+
+/* === 3. Top Bar — Red-Green-Gold Christmas gradient strip === */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg,
+        #DC2626 0%,
+        #15803D 25%,
+        #EAB308 50%,
+        #15803D 75%,
+        #DC2626 100%
+    );
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* === 4. Noel Banner === */
+.noel-banner {
+    background: linear-gradient(135deg, #15803D 0%, #166534 60%, #991B1B 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 28px 20px 24px;
+    border-radius: 20px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px -5px rgba(21, 128, 61, 0.35);
+}
+
+.noel-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 15% 30%, rgba(255, 255, 255, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 70%, rgba(234, 179, 8, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.noel-banner-icon {
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.noel-banner h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    color: #ffffff;
+    border: none;
+    padding: 0;
+    justify-content: center;
+    display: flex;
+    gap: 8px;
+}
+
+.noel-banner p {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin: 0;
+}
+
+.noel-wishes {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.noel-wish-tag {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(4px);
+    padding: 4px 14px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #FEF08A;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* === 5. Brand Badge Override === */
+.brand-badge {
+    background: #F0FDF4 !important;
+    color: #166534 !important;
+    border: 1px solid #BBF7D0 !important;
+}
+
+/* === 6. h1 gradient text === */
+h1 span {
+    background: linear-gradient(135deg, #DC2626 0%, #15803D 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+/* === 7. App Cards === */
+.app-card {
+    border-color: #BBF7D0 !important;
+}
+
+.app-card:hover {
+    border-color: #86EFAC !important;
+    box-shadow: 0 20px 30px -10px rgba(21, 128, 61, 0.12) !important;
+}
+
+.tag {
+    background: #FEFCE8 !important;
+    color: #854D0E !important;
+}
+
+/* === 8. Buttons — Santa Red & Pine Green === */
+.btn-playstore {
+    background-color: #DC2626 !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25) !important;
+}
+
+.btn-playstore:hover {
+    background-color: #991B1B !important;
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35) !important;
+}
+
+.btn-download {
+    background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%) !important;
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35) !important;
+}
+
+.btn-download:hover {
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.45) !important;
+}
+
+/* === 9. Privacy pages — Hero gradient bar & Card styling === */
+.app-hero {
+    position: relative !important;
+    overflow: hidden !important;
+    border-color: #BBF7D0 !important;
+}
+
+.app-hero::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 5px !important;
+    background: linear-gradient(90deg, #DC2626 0%, #15803D 50%, #DC2626 100%) !important;
+}
+
+.content-card,
+.toc-card {
+    border-color: #BBF7D0 !important;
+}
+
+.back-nav a {
+    border-color: #BBF7D0 !important;
+}
+
+.back-nav a:hover {
+    color: #DC2626 !important;
+    border-color: #DC2626 !important;
+    background: #FEF2F2 !important;
+}
+
+.lang-switch {
+    background: #DCFCE7 !important;
+}
+
+.lang-btn.active {
+    color: #166534 !important;
+}
+
+/* === 10. Highlight boxes — Holiday Gold theme === */
+.highlight-box {
+    background: #FEFCE8 !important;
+    border-left-color: #EAB308 !important;
+    color: #854D0E !important;
+}
+
+/* === 11. Section boxes === */
+.section-box:hover {
+    border-color: #BBF7D0 !important;
+}
+
+/* === 12. Badges === */
+.badge-secure {
+    background: #F0FDF4 !important;
+    color: #166534 !important;
+}
+
+.badge-cloud {
+    background: #FEFCE8 !important;
+    color: #854D0E !important;
+}
+
+/* === 13. Hero title app-name === */
+.hero-title .app-name {
+    color: #DC2626 !important;
+}
+
+/* === 14. App icon shadow === */
+.app-icon {
+    box-shadow: 0 8px 20px rgba(21, 128, 61, 0.15) !important;
+}
+
+/* === 15. TOC links === */
+.toc-link:hover {
+    color: #991B1B !important;
+    background: #FEF2F2 !important;
+}
+
+/* === 16. Search input focus === */
+.search-input:focus {
+    border-color: #DC2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15) !important;
+}
+
+/* === 17. Contact box — Holiday gradient === */
+.contact-box {
+    background: linear-gradient(135deg, #FEF2F2 0%, #F0FDF4 100%) !important;
+    border-color: #BBF7D0 !important;
+}
+
+.contact-item {
+    border-color: rgba(21, 128, 61, 0.15) !important;
+}
+
+.contact-item a {
+    color: #166534 !important;
+}
+
+/* === 18. Alert box === */
+.alert-box {
+    border-left-color: #EAB308 !important;
+    background: #FEFCE8 !important;
+    color: #854D0E !important;
+}
+
+/* === 19. Footer === */
+footer a {
+    color: #DC2626 !important;
+}
+
+/* === 20. Falling Snowflakes (CSS-only, desktop) === */
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+    .snow-container {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9998;
+        overflow: hidden;
+    }
+
+    .snowflake {
+        position: absolute;
+        top: -40px;
+        color: #93C5FD;
+        opacity: 0;
+        user-select: none;
+        animation: snow-fall linear infinite;
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+    }
+
+    .snowflake:nth-child(1) { left:  6%; font-size: 18px; animation-duration: 12s; animation-delay: 0s; color: #BFDBFE; }
+    .snowflake:nth-child(2) { left: 19%; font-size: 24px; animation-duration: 9s;  animation-delay: 2s; color: #FFFFFF; }
+    .snowflake:nth-child(3) { left: 34%; font-size: 14px; animation-duration: 14s; animation-delay: 4s; color: #DBEAFE; }
+    .snowflake:nth-child(4) { left: 52%; font-size: 20px; animation-duration: 11s; animation-delay: 1s; color: #93C5FD; }
+    .snowflake:nth-child(5) { left: 69%; font-size: 16px; animation-duration: 13s; animation-delay: 3s; color: #BFDBFE; }
+    .snowflake:nth-child(6) { left: 83%; font-size: 22px; animation-duration: 10s; animation-delay: 5s; color: #FFFFFF; }
+    .snowflake:nth-child(7) { left: 45%; font-size: 15px; animation-duration: 15s; animation-delay: 7s; color: #DBEAFE; }
+    .snowflake:nth-child(8) { left: 94%; font-size: 19px; animation-duration: 12s; animation-delay: 6s; color: #93C5FD; }
+
+    @keyframes snow-fall {
+        0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+        15%  { opacity: 0.8; }
+        50%  { transform: translateY(50vh) rotate(180deg) translateX(25px); opacity: 0.65; }
+        85%  { opacity: 0.5; }
+        100% { transform: translateY(105vh) rotate(360deg) translateX(-20px); opacity: 0; }
+    }
+}
+
+/* Hide snowflakes on mobile and when reduced motion is preferred */
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+    .snow-container {
+        display: none !important;
+    }
+}
+
+/* === 21. Floating Gift Box (desktop only) === */
+@media (min-width: 769px) {
+    .noel-float {
+        display: block !important;
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        font-size: 2.5rem;
+        z-index: 9997;
+        filter: drop-shadow(0 4px 10px rgba(21, 128, 61, 0.35));
+        transition: transform 0.2s ease;
+        cursor: default;
+        pointer-events: none;
+        user-select: none;
+        line-height: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .noel-float {
+        display: none !important;
+    }
+}
+
+/* === 22. Notice badge — in-development cards === */
+.notice-badge {
+    background: #FEFCE8 !important;
+    color: #854D0E !important;
+    border-color: #FEF08A !important;
+}
+
+/* === 23. Table header — Holiday warm === */
+th {
+    background: #F0FDF4 !important;
+}
+
+/* === 24. h2 section border === */
+h2 {
+    border-bottom-color: #BBF7D0 !important;
+}
+
+/* === 25. Permission tags === */
+.perm-optional {
+    background: #F0FDF4 !important;
+    color: #166534 !important;
+}
+
+/* === 26. Code wrapping === */
+code {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
