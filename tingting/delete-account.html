@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xóa tài khoản &amp; Dữ liệu - TingTing (Account Deletion)</title>
+    <meta name="description" content="Hướng dẫn xóa tài khoản vĩnh viễn ngay trong ứng dụng TingTing (tức thì) hoặc qua email hỗ trợ (MHung Apps / TingTing Studio) — chuẩn Google Play & Apple App Store.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0d9488;
+            --primary-dark: #0f766e;
+            --primary-light: #ccfbf1;
+            --secondary: #0284c7;
+            --secondary-light: #e0f2fe;
+            --accent-rose: #e11d48;
+            --accent-rose-dark: #be123c;
+            --accent-rose-bg: #fff1f2;
+            --accent-amber: #d97706;
+            --accent-amber-bg: #fffbeb;
+            --text-main: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.75;
+            color: var(--text-main);
+            background-color: var(--bg-page);
+            padding: 32px 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Top Navigation Bar */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .back-nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .back-nav a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 10px 16px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+        }
+
+        .back-nav a:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        /* Language Toggle Tabs */
+        .lang-switch {
+            display: flex;
+            background: #e2e8f0;
+            padding: 4px;
+            border-radius: 12px;
+            gap: 4px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lang-btn.active {
+            background: #ffffff;
+            color: var(--primary-dark);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        /* App Hero Header */
+        .app-hero {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 34px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #e11d48 0%, #f59e0b 50%, #0d9488 100%);
+        }
+
+        .hero-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .app-icon {
+            width: 76px;
+            height: 76px;
+            border-radius: 18px;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+            flex-shrink: 0;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            background: #f8fafc;
+        }
+
+        .hero-title .app-name {
+            font-size: 0.9rem;
+            color: var(--accent-rose);
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .hero-title h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.25;
+            margin: 4px 0 8px;
+            letter-spacing: -0.4px;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .badge-instant {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .badge-sla {
+            background: var(--accent-rose-bg);
+            color: var(--accent-rose-dark);
+        }
+
+        /* Content Card */
+        .content-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .policy-section {
+            margin-bottom: 36px;
+        }
+
+        .policy-section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 14px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .method-tag {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .method-tag-alt {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        ul, ol {
+            padding-left: 22px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: var(--primary-dark);
+        }
+
+        /* Steps Box */
+        .steps-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin: 18px 0;
+        }
+
+        .steps-card-primary {
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-num {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .step-num-rose {
+            background: var(--accent-rose);
+        }
+
+        .warning-box {
+            background: var(--accent-amber-bg);
+            border: 1px solid #fde68a;
+            border-left: 4px solid var(--accent-amber);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            padding: 16px 20px;
+            margin: 18px 0;
+            color: #78350f;
+            font-size: 0.94rem;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #fff1f2 0%, #fffbeb 100%);
+            border: 1px solid #fecdd3;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .btn-delete-mail {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.96rem;
+            box-shadow: 0 4px 14px rgba(225, 29, 72, 0.3);
+            transition: all 0.2s ease;
+            width: fit-content;
+        }
+
+        .btn-delete-mail:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(225, 29, 72, 0.4);
+        }
+
+        .template-preview {
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            white-space: pre-wrap;
+        }
+
+        /* Tables */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 18px 0;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            text-align: left;
+            background: #ffffff;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: var(--text-main);
+            font-weight: 700;
+            padding: 14px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 13px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .pill-deleted {
+            display: inline-block;
+            background: #ffe4e6;
+            color: #9f1239;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .pill-optional {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .pill-user {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .pill-third {
+            display: inline-block;
+            background: #f1f5f9;
+            color: #475569;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .note-box {
+            background: #f0fdfa;
+            border-left: 4px solid var(--primary);
+            padding: 18px 22px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 18px 0;
+            color: #134e4a;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 36px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding: 16px 0;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .lang-content {
+            display: none;
+        }
+
+        .lang-content.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .app-hero, .content-card {
+                padding: 24px 18px;
+            }
+            .hero-left {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .lang-switch {
+                justify-content: center;
+            }
+            .btn-delete-mail {
+                width: 100%;
+            }
+        }
+
+        .seasonal-decor,
+        .snow-container,
+        .hoa-mai-container,
+        .noel-float,
+        .lixi-float {
+            display: none;
+        }
+
+        code {
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88em;
+            background: #f1f5f9;
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+    </style>
+    <script src="../seasonal-theme.js"></script>
+</head>
+
+<body>
+    <!-- Seasonal: Noel 2026 -->
+    <div class="seasonal-decor seasonal-noel" aria-hidden="true">
+        <div class="snow-container" aria-hidden="true">
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+            <div class="snowflake">❄</div>
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+            <div class="snowflake">❄</div>
+            <div class="snowflake">❅</div>
+            <div class="snowflake">❆</div>
+        </div>
+        <div class="noel-float" title="Giáng Sinh An Lành & Năm Mới 2027!" aria-hidden="true">🎁</div>
+    </div>
+
+    <!-- Seasonal: Tết 2027 -->
+    <div class="seasonal-decor seasonal-tet" aria-hidden="true">
+        <div class="hoa-mai-container" aria-hidden="true">
+            <div class="petal petal--gold"></div>
+            <div class="petal petal--pink"></div>
+            <div class="petal petal--gold"></div>
+            <div class="petal petal--pink"></div>
+            <div class="petal petal--gold"></div>
+            <div class="petal petal--pink"></div>
+            <div class="petal petal--gold"></div>
+            <div class="petal petal--pink"></div>
+        </div>
+        <div class="lixi-float" title="Chúc Mừng Năm Mới Đinh Mùi 2027!" aria-hidden="true">🧧</div>
+    </div>
+
+    <div class="container">
+        <!-- Top Navigation Bar -->
+        <div class="top-bar">
+            <div class="back-nav">
+                <a href="./privacy.html" id="btn-back-policy">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    <span>Chính sách bảo mật</span>
+                </a>
+                <a href="../index.html" id="btn-back-home">
+                    <span>Trang chủ MHung Apps</span>
+                </a>
+            </div>
+
+            <div class="lang-switch">
+                <button class="lang-btn active" id="btn-vi" onclick="switchLanguage('vi')">🇻🇳 Tiếng Việt</button>
+                <button class="lang-btn" id="btn-en" onclick="switchLanguage('en')">🇬🇧 English</button>
+            </div>
+        </div>
+
+        <!-- Hero -->
+        <div class="app-hero">
+            <div class="hero-left">
+                <img src="https://play-lh.googleusercontent.com/7ytjcq1Uyj_16M58s4yNvBU-xhakt5-F-3tZVrjQhG-KgyJ5Hu66l3SKpb7QBw0IaKj6UMRFC00ZsU2APu26Lg=w480-h960-rw" alt="TingTing Logo" class="app-icon" onerror="this.src='https://ui-avatars.com/api/?name=Ting+Ting&background=0d9488&color=fff&size=128'">
+                <div class="hero-title">
+                    <span class="app-name">TingTing · MHung Apps / TingTing Studio</span>
+                    <h1 id="hero-heading">Xóa Tài khoản &amp; Dữ liệu Vĩnh viễn</h1>
+                    <div class="hero-badges" id="badges-vi">
+                        <span class="badge badge-instant">⚡ Xóa tức thì ngay trong ứng dụng</span>
+                        <span class="badge badge-sla">✉️ Hoặc qua email (tối đa 7 ngày làm việc)</span>
+                        <span class="badge">Android &amp; iOS</span>
+                    </div>
+                    <div class="hero-badges" id="badges-en" style="display: none;">
+                        <span class="badge badge-instant">⚡ Instant in-app permanent deletion</span>
+                        <span class="badge badge-sla">✉️ Or via email (within 7 business days)</span>
+                        <span class="badge">Android &amp; iOS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Card -->
+        <div class="content-card">
+            <!-- ================= VIETNAMESE ================= -->
+            <div id="content-vi" class="lang-content active">
+                <div class="policy-section">
+                    <h2>Cách 1: Xóa tài khoản trực tiếp trong ứng dụng TingTing <span class="method-tag">Khuyên dùng · Tức thì</span></h2>
+                    <p>Ứng dụng <strong>TingTing</strong> (do <strong>MHung Apps / TingTing Studio</strong> phát triển) hỗ trợ <strong>xóa tài khoản vĩnh viễn ngay lập tức</strong> trực tiếp bên trong ứng dụng với xác thực lại Google Sign-In:</p>
+
+                    <div class="steps-card steps-card-primary">
+                        <div class="step-item">
+                            <span class="step-num">1</span>
+                            <div>
+                                <strong>Mở trang Xóa tài khoản trong TingTing</strong><br>
+                                Vào <strong>Cài đặt &gt; Xóa tài khoản</strong> — hoặc vào <strong>Chia sẻ vị trí &gt; Chỉnh sửa hồ sơ &gt; Vùng nguy hiểm &gt; Xóa tài khoản</strong>.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-num">2</span>
+                            <div>
+                                <strong>Chọn phạm vi dọn dữ liệu trên máy (tùy chọn)</strong><br>
+                                Xem lại danh sách dữ liệu máy chủ bị xóa vĩnh viễn. Bạn có thể đánh dấu thêm ô <strong>"Xóa luôn dữ liệu ngoại tuyến trên thiết bị này"</strong> nếu muốn xóa sạch cả sổ Chi tiêu, tủ sách EPUB, cấu hình AI và tiến trình Hành trình XP trên điện thoại.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-num">3</span>
+                            <div>
+                                <strong>Nhập từ khóa xác nhận &amp; xác thực lại Google</strong><br>
+                                Nhập <code>XOA</code> (hoặc <code>DELETE</code> ở giao diện tiếng Anh), nhấn <strong>"Xác nhận &amp; Xóa vĩnh viễn"</strong> rồi xác thực lại bằng tài khoản Google đã đăng nhập.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-num">4</span>
+                            <div>
+                                <strong>Hoàn tất xóa vĩnh viễn ngay lập tức</strong><br>
+                                Máy chủ TingTing lập tức xóa tài khoản cùng toàn bộ dữ liệu đồng bộ, ngắt các phiên chia sẻ vị trí trực tuyến, tự động hủy liên kết ghép đôi (nếu có), đăng xuất và ngắt kết nối Google Sign-In.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="warning-box">
+                        <strong>⚠️ Lưu ý:</strong> Thao tác xóa tài khoản vĩnh viễn <strong>không thể hoàn tác</strong>. Nếu bạn đang ghép đôi <em>Đếm Ngày Yêu</em>, hệ thống sẽ tự động tách liên kết trước để đối phương vẫn giữ được bản sao kỷ niệm riêng của họ. Các bản sao lưu Chi tiêu trên <strong>Google Drive cá nhân</strong> của bạn không bị ảnh hưởng.
+                    </div>
+                </div>
+
+                <div class="policy-section">
+                    <h2>Cách 2: Gửi yêu cầu xóa tài khoản qua Email <span class="method-tag method-tag-alt">Nếu bạn đã gỡ ứng dụng</span></h2>
+                    <p>Nếu bạn đã gỡ cài đặt ứng dụng TingTing hoặc không thể mở ứng dụng để thực hiện Cách 1, bạn vẫn có thể gửi yêu cầu xóa tài khoản từ xa qua email hỗ trợ:</p>
+
+                    <div class="steps-card">
+                        <div class="step-item">
+                            <span class="step-num step-num-rose">1</span>
+                            <div>
+                                <strong>Gửi email từ đúng địa chỉ Gmail đã đăng nhập vào TingTing</strong><br>
+                                Gửi tới <a href="mailto:phamhung2015cb@gmail.com"><strong>phamhung2015cb@gmail.com</strong></a> (hoặc nhấn nút tạo email mẫu bên dưới) để chúng tôi xác minh chủ sở hữu tài khoản.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-num step-num-rose">2</span>
+                            <div>
+                                <strong>Ghi rõ thông tin nhận diện tài khoản</strong><br>
+                                Bao gồm email Google đã đăng ký, tên người dùng (<code>@username</code> nếu đã đặt) và xác nhận muốn xóa vĩnh viễn tài khoản.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-num step-num-rose">3</span>
+                            <div>
+                                <strong>Xử lý trong tối đa 7 ngày làm việc</strong><br>
+                                Chúng tôi sẽ xóa vĩnh viễn tài khoản cùng toàn bộ dữ liệu máy chủ và gửi email xác nhận hoàn tất trong <strong>tối đa 7 ngày làm việc</strong>.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cta-box">
+                        <div>
+                            <strong>Tạo nhanh email yêu cầu xóa tài khoản:</strong>
+                            <p style="margin-top: 4px; font-size: 0.92rem;">Nhấn nút dưới đây để mở ứng dụng email của bạn với tiêu đề và nội dung mẫu điền sẵn.</p>
+                        </div>
+                        <a class="btn-delete-mail" href="mailto:phamhung2015cb@gmail.com?subject=%5BTingTing%5D%20Y%C3%AAu%20c%E1%BA%A7u%20x%C3%B3a%20t%C3%A0i%20kho%E1%BA%A3n%20v%C3%A0%20d%E1%BB%AF%20li%E1%BB%87u&body=K%C3%ADnh%20g%E1%BB%ADi%20MHung%20Apps%20%2F%20TingTing%20Studio%2C%0A%0AT%C3%B4i%20y%C3%AAu%20c%E1%BA%A7u%20x%C3%B3a%20v%C4%A9nh%20vi%E1%BB%85n%20t%C3%A0i%20kho%E1%BA%A3n%20v%C3%A0%20to%C3%A0n%20b%E1%BB%99%20d%E1%BB%AF%20li%E1%BB%87u%20l%C6%B0u%20tr%E1%BB%AF%20tr%C3%AAn%20m%C3%A1y%20ch%E1%BB%A7%20TingTing.%0A%0A-%20Email%20Google%20%C4%91%C3%A3%20%C4%91%C4%83ng%20nh%E1%BA%ADp%3A%20%5BNh%E1%BA%ADp%20email%20c%E1%BB%A7a%20b%E1%BA%A1n%5D%0A-%20Username%20trong%20app%20(n%E1%BA%BFu%20c%C3%B3)%3A%20%5BNh%E1%BA%ADp%20username%5D%0A-%20Ph%E1%BA%A1m%20vi%20x%C3%B3a%3A%20To%C3%A0n%20b%E1%BB%99%20t%C3%A0i%20kho%E1%BA%A3n%20v%C3%A0%20d%E1%BB%AF%20li%E1%BB%87u%20m%C3%A1y%20ch%E1%BB%A7%0A%0AXin%20c%E1%BA%A3m%20%C6%A1n.">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <span>Gửi email yêu cầu xóa tài khoản</span>
+                        </a>
+                        <div class="template-preview">Đến: phamhung2015cb@gmail.com
+Tiêu đề: [TingTing] Yêu cầu xóa tài khoản và dữ liệu
+Nội dung: Email Google đã đăng nhập + @username (nếu có) + Xác nhận xóa tài khoản.</div>
+                    </div>
+                </div>
+
+                <div class="policy-section">
+                    <h2>3. Chi tiết dữ liệu bị xóa &amp; dữ liệu quản lý riêng</h2>
+                    <p>Bảng dưới đây nêu rõ từng nhóm dữ liệu bị xóa vĩnh viễn khi bạn xóa tài khoản TingTing và các dữ liệu nằm riêng ngoài máy chủ của chúng tôi:</p>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Loại dữ liệu</th>
+                                    <th>Nơi lưu trữ</th>
+                                    <th>Trạng thái khi xóa tài khoản</th>
+                                    <th>Thời điểm / Ghi chú</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Hồ sơ tài khoản TingTing</strong><br>(ID liên kết Google, email, ảnh đại diện, <code>@username</code>, họ tên, <code>bio</code>, giới tính)</td>
+                                    <td>TingTing Backend &amp; Cache máy</td>
+                                    <td><span class="pill-deleted">Xóa vĩnh viễn</span></td>
+                                    <td><strong>Ngay lập tức</strong> khi xóa trong app (tối đa 7 ngày làm việc qua email).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Chia sẻ Vị trí &amp; Bạn bè</strong><br>(Ảnh chụp vị trí mới nhất, danh sách bạn bè, lời mời kết bạn, phiên chia sẻ trực tuyến)</td>
+                                    <td>TingTing Backend</td>
+                                    <td><span class="pill-deleted">Xóa vĩnh viễn</span></td>
+                                    <td><strong>Ngay lập tức</strong> (ngắt kết nối WebSocket tức thì; không lưu lịch sử di chuyển).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Góc Bình Yên (Lonely) &amp; Đếm Ngày Yêu (Love Days)</strong><br>(Tâm trạng, ghi chú biết ơn, cột mốc, hồ sơ cặp đôi, sự kiện, checklist đã đồng bộ)</td>
+                                    <td>TingTing Backend &amp; Cache máy</td>
+                                    <td><span class="pill-deleted">Xóa vĩnh viễn</span></td>
+                                    <td><strong>Ngay lập tức</strong>. Tự động tách liên kết ghép đôi để đối phương giữ bản sao riêng.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Thông báo cá nhân, trạng thái đọc &amp; FCM Token</strong></td>
+                                    <td>TingTing Backend &amp; Cache máy</td>
+                                    <td><span class="pill-deleted">Xóa vĩnh viễn</span></td>
+                                    <td><strong>Ngay lập tức</strong> cùng với xóa JWT &amp; ngắt kết nối Google Sign-In.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Dữ liệu ngoại tuyến trên thiết bị</strong><br>(Sổ Chi tiêu SQLite, tủ sách EPUB/PDF, cấu hình AI BYOK, tiến trình Hành trình XP)</td>
+                                    <td>Thiết bị của bạn</td>
+                                    <td><span class="pill-optional">Tùy chọn xóa kèm</span></td>
+                                    <td>Chỉ xóa khi bạn tích chọn <em>"Xóa luôn dữ liệu ngoại tuyến trên thiết bị này"</em>, hoặc khi chọn <em>Clear Data</em> / gỡ app.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Bản sao lưu Google Drive (AppData)</strong><br>(Tệp sao lưu Chi tiêu trên Google Drive cá nhân)</td>
+                                    <td>Google Drive của bạn</td>
+                                    <td><span class="pill-user">Không bị ảnh hưởng</span></td>
+                                    <td>Bạn toàn quyền xóa trong mục <em>Sao lưu &amp; Khôi phục</em> hoặc thu hồi quyền tại <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account</a>.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Log lỗi kỹ thuật ẩn danh &amp; phân tích Opt-in</strong><br>(Stack trace không chứa dữ liệu cá nhân)</td>
+                                    <td>Google Firebase</td>
+                                    <td><span class="pill-third">Lưu ẩn danh theo chuẩn Firebase</span></td>
+                                    <td>Tự động hết hạn theo chu kỳ lưu giữ mặc định của Google Firebase (thường 90 ngày với Crashlytics).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="note-box">
+                        <strong>💡 Xóa dữ liệu một phần mà không xóa tài khoản:</strong> Bạn luôn có thể tắt chia sẻ vị trí, hủy kết bạn, tách liên kết ghép đôi Đếm Ngày Yêu hoặc tắt thông báo đẩy trực tiếp trong TingTing mà vẫn giữ tài khoản của mình.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= ENGLISH ================= -->
+            <div id="content-en" class="lang-content">
+                <div class="policy-section">
+                    <h2>Method 1: Delete Your Account Directly In-App <span class="method-tag">Recommended · Instant</span></h2>
+                    <p>The <strong>TingTing</strong> app (developed by <strong>MHung Apps / TingTing Studio</strong>) supports <strong>immediate permanent account deletion</strong> right inside the app with Google Sign-In re-authentication:</p>
+
+                    <div class="steps-card steps-card-primary">
+                        <div class="step-item">
+                            <span class="step-num">1</span>
+                            <div>
+                                <strong>Open the Delete Account screen in TingTing</strong><br>
+                                Go to <strong>Settings &gt; Delete Account</strong> — or <strong>Location Sharing &gt; Edit Profile &gt; Danger Zone &gt; Delete Account</strong>.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-num">2</span>
+                            <div>
+                                <strong>Choose optional offline data wipe</strong><br>
+                                Review the summary of server data to be permanently deleted. Optionally check <strong>"Also wipe offline data on this device"</strong> if you also want to erase local Expenses transactions, your EPUB library, Reader AI config, and Journey XP progress on this device.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-num">3</span>
+                            <div>
+                                <strong>Enter the confirmation keyword &amp; re-authenticate with Google</strong><br>
+                                Type <code>DELETE</code> (or <code>XOA</code> in Vietnamese), tap <strong>"Confirm &amp; Delete Permanently"</strong>, and complete Google Sign-In re-authentication to verify account ownership.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-num">4</span>
+                            <div>
+                                <strong>Immediate permanent erasure</strong><br>
+                                TingTing Backend permanently deletes your account and all server-synced records immediately, terminates live location WebSocket sessions, unlinks any active Love Days couple pairing, clears local account caches &amp; tokens, and disconnects Google Sign-In.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="warning-box">
+                        <strong>⚠️ Important:</strong> Permanent account deletion <strong>cannot be undone</strong>. If you are currently linked in <em>Love Days</em>, we automatically unlink first so your partner keeps their own copy of shared memories. Expense backups stored in your personal <strong>Google Drive</strong> are never touched.
+                    </div>
+                </div>
+
+                <div class="policy-section">
+                    <h2>Method 2: Request Account Deletion via Email <span class="method-tag method-tag-alt">If you uninstalled the app</span></h2>
+                    <p>If you have already uninstalled TingTing or cannot access the app to use Method 1, you can still request permanent account deletion via email:</p>
+
+                    <div class="steps-card">
+                        <div class="step-item">
+                            <span class="step-num step-num-rose">1</span>
+                            <div>
+                                <strong>Send an email from the Google email linked to TingTing</strong><br>
+                                Email <a href="mailto:phamhung2015cb@gmail.com"><strong>phamhung2015cb@gmail.com</strong></a> (or click the prefilled request button below) so we can verify account ownership without extra ID documents.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-num step-num-rose">2</span>
+                            <div>
+                                <strong>Include your account details</strong><br>
+                                State your registered Google email, in-app <code>@username</code> (if set), and confirm permanent deletion of your account.
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-num step-num-rose">3</span>
+                            <div>
+                                <strong>Processed within 7 business days</strong><br>
+                                We will permanently delete your TingTing Backend account and associated server data and reply with confirmation within <strong>at most 7 business days</strong>.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cta-box">
+                        <div>
+                            <strong>Quick-Compose Account Deletion Email:</strong>
+                            <p style="margin-top: 4px; font-size: 0.92rem;">Click below to open your mail app with a prefilled subject and message template.</p>
+                        </div>
+                        <a class="btn-delete-mail" href="mailto:phamhung2015cb@gmail.com?subject=%5BTingTing%5D%20Account%20and%20Data%20Deletion%20Request&body=Hello%20MHung%20Apps%20%2F%20TingTing%20Studio%2C%0A%0AI%20request%20permanent%20deletion%20of%20my%20TingTing%20account%20and%20all%20associated%20data%20stored%20on%20TingTing%20servers.%0A%0A-%20Registered%20Google%20Email%3A%20%5BEnter%20your%20email%5D%0A-%20In-app%20Username%20(if%20any)%3A%20%5BEnter%20username%5D%0A-%20Scope%3A%20Full%20account%20and%20all%20server%20data%0A%0AThank%20you.">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <span>Send Account Deletion Email</span>
+                        </a>
+                        <div class="template-preview">To: phamhung2015cb@gmail.com
+Subject: [TingTing] Account and Data Deletion Request
+Body: Registered Google Email + @username (if any) + Deletion confirmation.</div>
+                    </div>
+                </div>
+
+                <div class="policy-section">
+                    <h2>3. What Data Is Deleted vs. Managed Separately</h2>
+                    <p>This table details every data type permanently deleted when you delete your TingTing account and what remains separately under your own control:</p>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data Type</th>
+                                    <th>Storage Location</th>
+                                    <th>Action on Deletion</th>
+                                    <th>Timeline / Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>TingTing Account &amp; Profile</strong><br>(Google link, email, avatar, <code>@username</code>, full name, <code>bio</code>, gender)</td>
+                                    <td>TingTing Backend &amp; Local Cache</td>
+                                    <td><span class="pill-deleted">Permanently Deleted</span></td>
+                                    <td><strong>Immediately</strong> in-app (or within 7 business days via email).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Live Location &amp; Friend Connections</strong><br>(Latest location snapshot, friends list, friend requests, live sharing sessions)</td>
+                                    <td>TingTing Backend</td>
+                                    <td><span class="pill-deleted">Permanently Deleted</span></td>
+                                    <td><strong>Immediately</strong> (active WebSocket sessions disconnected; no movement history is stored).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Peaceful Corner (Lonely) &amp; Love Days Synced Data</strong><br>(Moods, gratitude notes, milestones, couple profile, events, checklists)</td>
+                                    <td>TingTing Backend &amp; Local Cache</td>
+                                    <td><span class="pill-deleted">Permanently Deleted</span></td>
+                                    <td><strong>Immediately</strong>. Automatically unlinks Love Days pairing so your partner keeps their own copy.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Personal Notifications, Read States &amp; FCM Push Tokens</strong></td>
+                                    <td>TingTing Backend &amp; Local Cache</td>
+                                    <td><span class="pill-deleted">Permanently Deleted</span></td>
+                                    <td><strong>Immediately</strong>, along with clearing stored JWT and disconnecting Google Sign-In.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Offline On-Device Data</strong><br>(SQLite Expenses database, EPUB/PDF library, BYOK Reader AI config, Journey XP progress)</td>
+                                    <td>Your Device</td>
+                                    <td><span class="pill-optional">Optional Wipe</span></td>
+                                    <td>Only wiped if you check <em>"Also wipe offline data on this device"</em>, or via OS <em>Clear Data</em> / uninstall.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Google Drive AppData Backup</strong><br>(Optional Expense backup saved in your personal Google Drive)</td>
+                                    <td>Your Google Drive</td>
+                                    <td><span class="pill-user">Untouched</span></td>
+                                    <td>Delete anytime inside <em>Backup &amp; Restore</em> settings or revoke access at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions</a>.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Anonymous Crash Logs &amp; Opt-in Analytics</strong><br>(Sanitized stack traces without user text)</td>
+                                    <td>Google Firebase</td>
+                                    <td><span class="pill-third">Standard Firebase Retention</span></td>
+                                    <td>Automatically expires per Google Firebase's standard retention period (typically 90 days for Crashlytics).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="note-box">
+                        <strong>💡 Partial Data Control Without Deleting Your Account:</strong> You can disable live location sharing, remove friends, unlink Love Days pairing, or turn off push notifications directly inside TingTing anytime while keeping your account.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 MHung. All rights reserved. <a href="./privacy.html">Chính sách bảo mật (Privacy Policy)</a> | <a href="../index.html">Trang chủ (Home)</a></p>
+        </footer>
+    </div>
+
+    <script>
+        function switchLanguage(lang) {
+            const viContent = document.getElementById('content-vi');
+            const enContent = document.getElementById('content-en');
+            const badgesVi = document.getElementById('badges-vi');
+            const badgesEn = document.getElementById('badges-en');
+            const btnVi = document.getElementById('btn-vi');
+            const btnEn = document.getElementById('btn-en');
+            const heading = document.getElementById('hero-heading');
+            const backPolicy = document.querySelector('#btn-back-policy span');
+            const backPolicyLink = document.getElementById('btn-back-policy');
+            const backHome = document.querySelector('#btn-back-home span');
+
+            if (lang === 'vi') {
+                viContent.classList.add('active');
+                enContent.classList.remove('active');
+                if (badgesVi) badgesVi.style.display = 'flex';
+                if (badgesEn) badgesEn.style.display = 'none';
+                btnVi.classList.add('active');
+                btnEn.classList.remove('active');
+                heading.textContent = 'Xóa Tài khoản & Dữ liệu Vĩnh viễn';
+                backPolicy.textContent = 'Chính sách bảo mật';
+                backPolicyLink.setAttribute('href', './privacy.html');
+                backHome.textContent = 'Trang chủ MHung Apps';
+                document.documentElement.lang = 'vi';
+            } else {
+                enContent.classList.add('active');
+                viContent.classList.remove('active');
+                if (badgesVi) badgesVi.style.display = 'none';
+                if (badgesEn) badgesEn.style.display = 'flex';
+                btnEn.classList.add('active');
+                btnVi.classList.remove('active');
+                heading.textContent = 'Permanent Account & Data Deletion';
+                backPolicy.textContent = 'Privacy Policy';
+                backPolicyLink.setAttribute('href', './privacy.html#en');
+                backHome.textContent = 'MHung Apps Portfolio';
+                document.documentElement.lang = 'en';
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.toLowerCase();
+            if (hash === '#english' || hash === '#en') {
+                switchLanguage('en');
+            } else {
+                switchLanguage('vi');
+            }
+        });
+    </script>
+</body>
+
+</html>

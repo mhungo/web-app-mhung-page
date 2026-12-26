@@ -54,6 +54,7 @@
     function applySeasonalTexts() {
         var isQrcode = window.location.pathname.includes('/qrcode/');
         var isTingting = window.location.pathname.includes('/tingting/');
+        var isDeleteAccount = isTingting && window.location.pathname.includes('delete-account');
         var isIndex = !isQrcode && !isTingting;
 
         // Title
@@ -62,6 +63,8 @@
                 document.title = 'MHung Apps \uD83C\uDF84 Gi\u00E1ng Sinh An L\u00E0nh & N\u0103m M\u1edbi';
             } else if (isQrcode) {
                 document.title = 'Ch\u00EDnh s\u00E1ch b\u1ea3o m\u1eadt - QR Code Scanner \uD83C\uDF84 Noel 2026';
+            } else if (isDeleteAccount) {
+                document.title = 'X\u00F3a t\u00E0i kho\u1EA3n & D\u1EEF li\u1EC7u - TingTing \uD83C\uDF84 Noel 2026';
             } else if (isTingting) {
                 document.title = 'Ch\u00EDnh s\u00E1ch b\u1ea3o m\u1eadt - TingTing \uD83C\uDF84 Noel 2026';
             }
@@ -70,6 +73,8 @@
                 document.title = 'MHung Apps \uD83E\uDDE7 Ch\u00FAc M\u1EEBng N\u0103m M\u1EDB\u0069 2027';
             } else if (isQrcode) {
                 document.title = 'Ch\u00EDnh s\u00E1ch b\u1ea3o m\u1eadt - QR Code Scanner \uD83E\uDDE7 T\u1EBFt 2027';
+            } else if (isDeleteAccount) {
+                document.title = 'X\u00F3a t\u00E0i kho\u1EA3n & D\u1EEF li\u1EC7u - TingTing \uD83E\uDDE7 T\u1EBFt 2027';
             } else if (isTingting) {
                 document.title = 'Ch\u00EDnh s\u00E1ch b\u1ea3o m\u1eadt - TingTing \uD83E\uDDE7 T\u1EBFt 2027';
             }
@@ -78,6 +83,8 @@
                 document.title = 'MHung Apps - Mobile Applications';
             } else if (isQrcode) {
                 document.title = 'Ch\u00EDnh s\u00E1ch b\u1ea3o m\u1eadt - QR Code Scanner';
+            } else if (isDeleteAccount) {
+                document.title = 'X\u00F3a t\u00E0i kho\u1EA3n & D\u1EEF li\u1EC7u - TingTing (Account Deletion)';
             } else if (isTingting) {
                 document.title = 'Ch\u00EDnh s\u00E1ch b\u1ea3o m\u1eadt - TingTing (Privacy Policy)';
             }
@@ -126,13 +133,21 @@
                 } else {
                     footerP.innerHTML = '&copy; 2026 MHung. <a href="../index.html">Quay v\u1EC1 Trang ch\u1EE7 (Home)</a>';
                 }
+            } else if (isDeleteAccount) {
+                if (activeSeason === 'noel') {
+                    footerP.innerHTML = '&copy; 2026 MHung \u00B7 \uD83C\uDF84 Noel 2026 & N\u0103m M\u1EDB\u0069. All rights reserved. <a href="./privacy.html">Ch\u00EDnh s\u00E1ch b\u1EA3o m\u1EADt (Privacy Policy)</a> | <a href="../index.html">Trang ch\u1EE7 (Home)</a>';
+                } else if (activeSeason === 'tet') {
+                    footerP.innerHTML = '&copy; 2027 MHung \u00B7 \uD83E\uDDE7 T\u1EBFt \u0110inh M\u00F9i 2027. All rights reserved. <a href="./privacy.html">Ch\u00EDnh s\u00E1ch b\u1EA3o m\u1EADt (Privacy Policy)</a> | <a href="../index.html">Trang ch\u1EE7 (Home)</a>';
+                } else {
+                    footerP.innerHTML = '&copy; 2026 MHung. All rights reserved. <a href="./privacy.html">Ch\u00EDnh s\u00E1ch b\u1EA3o m\u1EADt (Privacy Policy)</a> | <a href="../index.html">Trang ch\u1EE7 (Home)</a>';
+                }
             } else if (isTingting) {
                 if (activeSeason === 'noel') {
-                    footerP.innerHTML = '&copy; 2026 MHung \u00B7 \uD83C\uDF84 Noel 2026 & N\u0103m M\u1EDB\u0069. All rights reserved. <a href="../index.html">Quay v\u1EC1 Trang ch\u1EE7 (Home)</a> | <a href="../qrcode/privacy.html">QR Code Scanner Policy</a>';
+                    footerP.innerHTML = '&copy; 2026 MHung \u00B7 \uD83C\uDF84 Noel 2026 & N\u0103m M\u1EDB\u0069. All rights reserved. <a href="../index.html">Quay v\u1EC1 Trang ch\u1EE7 (Home)</a> | <a href="./delete-account.html">X\u00F3a t\u00E0i kho\u1EA3n (Delete Account)</a> | <a href="../qrcode/privacy.html">QR Code Scanner Policy</a>';
                 } else if (activeSeason === 'tet') {
-                    footerP.innerHTML = '&copy; 2027 MHung \u00B7 \uD83E\uDDE7 T\u1EBFt \u0110inh M\u00F9i 2027. All rights reserved. <a href="../index.html">Quay v\u1EC1 Trang ch\u1EE7 (Home)</a> | <a href="../qrcode/privacy.html">QR Code Scanner Policy</a>';
+                    footerP.innerHTML = '&copy; 2027 MHung \u00B7 \uD83E\uDDE7 T\u1EBFt \u0110inh M\u00F9i 2027. All rights reserved. <a href="../index.html">Quay v\u1EC1 Trang ch\u1EE7 (Home)</a> | <a href="./delete-account.html">X\u00F3a t\u00E0i kho\u1EA3n (Delete Account)</a> | <a href="../qrcode/privacy.html">QR Code Scanner Policy</a>';
                 } else {
-                    footerP.innerHTML = '&copy; 2026 MHung. All rights reserved. <a href="../index.html">Quay v\u1EC1 Trang ch\u1EE7 (Home)</a> | <a href="../qrcode/privacy.html">QR Code Scanner Policy</a>';
+                    footerP.innerHTML = '&copy; 2026 MHung. All rights reserved. <a href="../index.html">Quay v\u1EC1 Trang ch\u1EE7 (Home)</a> | <a href="./delete-account.html">X\u00F3a t\u00E0i kho\u1EA3n (Delete Account)</a> | <a href="../qrcode/privacy.html">QR Code Scanner Policy</a>';
                 }
             }
         }
